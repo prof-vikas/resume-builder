@@ -17,11 +17,11 @@ export default function Builder() {
   const SelectedPreview = templates[templateKey].Preview
   const SelectedPdf = templates[templateKey].Pdf
 
-  useEffect(() => {
-    if (location.state) {
-      setResume(location.state)
-    }
-  }, [location.state])
+ useEffect(() => {
+  if (location.state?.templateKey) {
+    setTemplateKey(location.state.templateKey)
+  }
+}, [location.state])
 
   const handleSave = async () => {
     if (!user) {

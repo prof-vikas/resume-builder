@@ -1,19 +1,15 @@
-import { useAuth } from '../context/AuthContext'
-import { logout } from '../services/authService'
+import Hero from '../components/home/Hero'
+import TemplatesSection from '../components/home/TemplatesSection'
+import AboutSection from '../components/home/AboutSection'
+import ContactSection from '../components/home/ContactSection'
 
 export default function Home() {
-  const { user } = useAuth()
-
   return (
-    <div>
-      <h2>Home</h2>
-
-      {user && (
-        <>
-          <p>Welcome, {user.displayName}</p>
-          <button onClick={logout}>Logout</button>
-        </>
-      )}
-    </div>
+    <>
+      <Hero />
+      <TemplatesSection />
+      <AboutSection />
+      <ContactSection />
+    </>
   )
 }
